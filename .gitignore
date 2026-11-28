@@ -1,0 +1,16 @@
+# 采集产出与运行时数据（不入库）
+out/
+cache/
+logs/
+venv/
+__pycache__/
+*.pyc
+
+# 环境与凭据
+.env
+*.key
+*.pem
+
+# 编辑器
+.vscode/
+.idea/

@@ -1,0 +1,176 @@
+# 采集配置 v3
+#   mode: industry（宏观政策/行业新闻，门槛低） | depth（要深度长文，门槛高）
+#   瑜伽/藏传瑜伽/拙火定 = depth；新能源/锂电池/外贸 = industry
+#   daily_target 是"先海量收、后打分筛"的收量目标，最终取舍在本地打分（>=4 保留）
+
+topics:
+  - id: new-energy
+    label: 新能源
+    mode: industry
+    max_age_days: 30
+    match: "(solar|photovoltaic|wind power|grid integration|energy storage|battery storage|curtailment|power market|electricity|renewable generation)"
+    queries:
+      - "new energy grid integration challenges"
+      - "renewable curtailment and storage"
+      - "solar plus storage economics"
+      - "wind power grid connection"
+      - "energy storage policy and market design"
+      - "power market reform renewable penetration"
+      - "grid scale battery storage deployment"
+      - "renewable energy policy outlook"
+
+  - id: lithium-battery
+    label: 锂电池
+    mode: industry
+    max_age_days: 45
+    match: "(lithium|battery|lifepo4|lfp|nmc|cell manufacturer|cathode|anode|electrolyte|gigafactory)"
+    queries:
+      - "lithium battery manufacturing capacity"
+      - "battery cell chemistry LFP NMC"
+      - "battery recycling and second life"
+      - "solid state battery commercialization"
+      - "battery cost per kWh trend"
+      - "battery supply chain critical minerals"
+      - "battery gigafactory investment"
+      - "sodium ion battery"
+
+  - id: foreign-trade
+    label: 外贸
+    mode: industry
+    max_age_days: 30
+    match: "(trade|export|import|tariff|customs|supply chain|freight|wto|shipping)"
+    queries:
+      - "export controls and trade policy"
+      - "supply chain reshoring tariffs"
+      - "container freight rates outlook"
+      - "cross border e-commerce regulation"
+      - "trade finance and customs compliance"
+      - "WTO dispute and trade remedy"
+      - "container spot rate outlook"
+      - "trade policy tariff 2026"
+
+  - id: yoga
+    label: 瑜伽
+    mode: depth
+    max_age_days: 365
+    match: "(yoga|asana|pranayama|hatha|iyengar|ashtanga|vinyasa|kundalini|samadhi|yogic|yogin)"
+    queries:
+      - "hatha yoga"
+      - "iyengar yoga"
+      - "ashtanga yoga"
+      - "kundalini yoga"
+      - "samadhi meditation"
+      - "adhiyoga"
+      - "yoga philosophy sutra"
+      - "pranayama breathing practice"
+      - "yoga teacher training"
+      - "yoga anatomy biomechanics"
+
+  - id: tibetan-yoga
+    label: 藏传瑜伽
+    mode: depth
+    max_age_days: 730
+    match: "(tibet yoga|tibetan yoga|trul khor|vajrayana|dzogchen|mahamudra|tibetan buddhism|contemplative|tantra)"
+    queries:
+      - "tibet yoga"
+      - "tibetan yoga practice"
+      - "trul khor yogic movements"
+      - "dzogchen meditation"
+      - "mahamudra practice"
+      - "vajrayana tantra yoga"
+      - "tibetan buddhist meditation"
+      - "bardo yoga"
+
+  - id: tummo
+    label: 拙火定
+    mode: depth
+    max_age_days: 730
+    match: "(kundalini|candali|tummo|inner heat)"
+    queries:
+      - "kundalini yoga"
+      - "kundalini awakening"
+      - "kundalini meditation"
+      - "kundalini syndrome"
+      - "kundalini energy physiology"
+      - "kundalini tantra"
+      - "kundalini kriyas"
+      - "kundalini rising"
+
+sources:
+  # ---- 行业（宽口径）----
+  - {name: pv-magazine,        type: rss, url: "https://www.pv-magazine.com/feed/",              topic: new-energy,    quality: 4}
+  - {name: pv-markets,         type: rss, url: "https://www.pv-magazine.com/category/markets-policy/feed/", topic: new-energy, quality: 4}
+  - {name: utility-dive,       type: rss, url: "https://www.utilitydive.com/feeds/news/",         topic: new-energy,    quality: 4}
+  - {name: energy-storage-news,type: rss, url: "https://www.energy-storage.news/feed/",           topic: new-energy,    quality: 4}
+  - {name: eia-today,          type: rss, url: "https://www.eia.gov/rss/todayinenergy.xml",       topic: new-energy,    quality: 5}
+  - {name: cleantechnica,      type: rss, url: "https://cleantechnica.com/feed/",                 topic: new-energy,    quality: 3}
+  - {name: electrive,          type: rss, url: "https://www.electrive.com/feed/",                 topic: lithium-battery, quality: 4}
+  - {name: supply-chain-dive,  type: rss, url: "https://www.supplychaindive.com/feeds/news/",     topic: foreign-trade, quality: 4}
+  - {name: freightwaves,       type: rss, url: "https://www.freightwaves.com/feed",               topic: foreign-trade, quality: 4}
+  - {name: wto-news,           type: rss, url: "https://www.wto.org/library/rss/latest_news_e.xml", topic: foreign-trade, quality: 5}
+  - {name: arxiv-energy,       type: arxiv, topic: new-energy,    quality: 5, max_age_days: 90}
+  - {name: arxiv-battery,      type: arxiv, topic: lithium-battery, quality: 5, max_age_days: 90}
+  - {name: openalex-energy,    type: openalex, topic: new-energy,    quality: 4, max_age_days: 60}
+  - {name: openalex-battery,   type: openalex, topic: lithium-battery, quality: 4, max_age_days: 60}
+  - {name: openalex-trade,     type: openalex, topic: foreign-trade, quality: 4, max_age_days: 60}
+
+  # ---- 深度（瑜伽系）----
+  - {name: plos-one,           type: rss, url: "https://journals.plos.org/plosone/feed/atom",     topic: yoga, quality: 5, max_age_days: 180}
+  - {name: frontiers-psych,    type: rss, url: "https://www.frontiersin.org/journals/psychology/rss", topic: yoga, quality: 5, max_age_days: 180}
+  - {name: sciencedirect-yoga, type: rss, url: "https://rss.sciencedirect.com/publication/science/13608592", topic: yoga, quality: 5, max_age_days: 365}
+  - {name: yogajournal,        type: rss, url: "https://www.yogajournal.com/feed/",               topic: yoga,          quality: 2, max_age_days: 60}
+  - {name: openalex-yoga,      type: openalex, topic: yoga,         quality: 5, max_age_days: 365}
+  - {name: pmc-yoga,           type: pmc,      topic: yoga,         quality: 5, max_age_days: 730}
+  - {name: openalex-tibetan,   type: openalex, topic: tibetan-yoga, quality: 5, max_age_days: 730}
+  - {name: pmc-tibetan,        type: pmc,      topic: tibetan-yoga, quality: 5, max_age_days: 1095}
+  - {name: openalex-tummo,     type: openalex, topic: tummo,        quality: 5, max_age_days: 1095}
+  - {name: pmc-tummo,          type: pmc,      topic: tummo,        quality: 5, max_age_days: 1095}
+
+  - {name: pv-tech,            type: rss, url: "https://www.pv-tech.org/feed/",                      topic: new-energy,    quality: 4}
+  - {name: solarpowerworld,    type: rss, url: "https://www.solarpowerworldonline.com/feed/",           topic: new-energy,    quality: 3}
+  - {name: windpowereng,       type: rss, url: "https://www.windpowerengineering.com/feed/",              topic: new-energy,    quality: 3}
+  - {name: batteriesintl,      type: rss, url: "https://www.batteriesinternational.com/feed/",            topic: lithium-battery, quality: 4}
+  - {name: frontiers-neuro,    type: rss, url: "https://www.frontiersin.org/journals/human-neuroscience/rss", topic: yoga, quality: 5, max_age_days: 365}
+  - {name: sciencedirect-body, type: rss, url: "https://rss.sciencedirect.com/publication/science/15508307",   topic: yoga, quality: 5, max_age_days: 365}
+  - {name: nature-srep,        type: rss, url: "https://www.nature.com/srep.rss",                        topic: yoga,          quality: 4, max_age_days: 180}
+
+# 每主题取文配额（合计 = daily_target）
+topic_targets:
+  new-energy: 120
+  lithium-battery: 80
+  foreign-trade: 100
+  yoga: 100
+  tibetan-yoga: 50
+  tummo: 50
+
+# 分模式字数门槛（英文词数）
+thresholds:
+  industry: {min_words: 250}
+  depth:    {min_words: 1200}
+
+# 收量目标与兜底
+daily_target: 500
+per_topic_min: 3
+queries_per_source: 8
+max_entries_per_source: 60
+
+# 深度类主题的期刊白名单（排除 SSRN/ResearchSquare 这类预印本库）
+journal_whitelist: "(journal|frontiers|plos|scientific reports|religions|mindfulness|psycholog|medicine|neuroscience|health|therapy|studies|review|advances|annals|complementary|integrative|yoga)"
+
+max_age_days: 30
+max_future_days: 7
+request_delay: 3.0
+timeout: 30
+user_agent: "VPSResearchBot/1.0 (+personal knowledge base; contact: local)"
+
+filters:
+  drop_brief_titles: "proceedings?|congress|\\babstracts\\b|supplement|meeting report|poster|快讯|简讯|早报|晚报|午报|日报|周报|月报|要闻|盘中|公告|新闻摘要|brief|bulletin|digest|roundup|newsletter|weekly|daily|podcast|video|deals?|shop now|shopping|discount|coupon|black friday|cyber monday|gift guide|where to buy|on sale|promo"
+  drop_list_titles: "汇总|盘点|一览|列表|合集|TOP ?\\d+|Best ?\\d+|List of|Roundup|What to (read|watch)"
+  list_page: true
+
+paths:
+  out: out
+  cache: cache
+  logs: logs
+log_retention_days: 7
+cache_retention_days: 30

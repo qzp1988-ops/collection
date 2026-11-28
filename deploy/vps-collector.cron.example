@@ -1,0 +1,6 @@
+# /etc/cron.d/vps-collector
+# 每日 03:00 UTC 运行采集器；路径按实际部署目录调整
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+
+0 3 * * * root nice -n 10 /opt/collector/venv/bin/python /opt/collector/collect.py >> /opt/collector/logs/cron.log 2>&1
